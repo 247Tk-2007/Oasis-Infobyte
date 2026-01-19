@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Temperature Converter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .converter {
+      background: skyblue;
+      width: 320px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #666;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-bottom: 2px solid black;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-bottom-color: #007bff;
+    }
+
+    .result {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #333;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: #007bff;
+      color: #fff;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056cc;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="converter">
+    <h2>Temperature converter</h2>
+
+    <div class="field">
+      <label>Degrees</label>
+      <input type="text" id="degrees" placeholder="Enter temperature" />
+    </div>
+
+    <div class="field">
+      <label>Type</label>
+      <select id="type">
+        <option value="fahrenheit">Fahrenheit</option>
+        <option value="celsius">Celsius</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Result</label>
+      <div class="result" id="result">--</div>
+    </div>
+
+    <button onclick="convertTemp()">Convert</button>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      const degrees = document.getElementById("degrees").value;
+      const type = document.getElementById("type").value;
+      const resultEl = document.getElementById("result");
+      const errorEl = document.getElementById("error");
+
+      errorEl.textContent = "";
+      resultEl.textContent = "--";
+
+      if (degrees === "" || isNaN(degrees)) {
+        errorEl.textContent = "Please enter a valid number.";
+        return;
+      }
+
+      let result;
+
+      if (type === "fahrenheit") {
+        // Fahrenheit to Celsius
+        result = (degrees - 32) * 5 / 9;
+        resultEl.textContent = result.toFixed(4) + " °C";
+      } else {
+        // Celsius to Fahrenheit
+        result = (degrees * 9 / 5) + 32;
+        resultEl.textContent = result.toFixed(4) + " °F";
+      }
+    }
+  </script>
+
+</body>
+</html>
